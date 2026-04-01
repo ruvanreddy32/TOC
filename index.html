@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CFG Ambiguity Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <!-- ── HEADER ── -->
+  <div class="app">
+    <div class="hdr">
+      <h1>CFG Ambiguity<br/>Detector</h1>
+      <p>Parse any Context-Free Grammar against an input string — detect ambiguity and visualize all distinct parse trees.</p>
+    </div>
+ 
+    <!-- ── INPUT PANEL ── -->
+    <div class="panel">
+      <div class="igrid">
+        <div>
+          <div class="lbl">Grammar Rules</div>
+          <textarea id="grammar-input" spellcheck="false" placeholder="E -> E + E | E * E | id">E -> E + E | E * E | id</textarea>
+          <div class="hint">Format: <code>NT -&gt; rhs1 | rhs2</code> · one rule per line · symbols space-separated</div>
+        </div>
+        <div>
+          <div class="lbl">Input String</div>
+          <textarea id="string-input" spellcheck="false" placeholder="id + id * id" style="min-height:90px">id + id * id</textarea>
+          <div class="lbl" style="margin-top:12px">Token Preview</div>
+          <div class="token-preview" id="token-preview"></div>
+        </div>
+      </div>
+ 
+      <div class="lbl">Presets</div>
+      <div class="presets">
+        <button class="pb" data-preset="arithmetic">Arithmetic (Ambiguous)</button>
+        <button class="pb" data-preset="unambiguous">Arithmetic (Unambiguous)</button>
+        <button class="pb" data-preset="simple">Simple aSbS</button>
+      </div>
+ 
+      <button id="analyze-btn" class="abtn">⚡ Analyze Grammar</button>
+    </div>
+ 
+    <!-- ── OUTPUT SECTION ── -->
+    <div id="output"></div>
+ 
+  </div><!-- /.app -->
+ 
+  <script src="app.js"></script>
+</body>
+</html>
